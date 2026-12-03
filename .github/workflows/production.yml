@@ -31,13 +31,15 @@ jobs:
 
       - run: npm run build
         env:
-          COUNTER_URL: ${{ vars.COUNTER_URL }}
+          COUNTER_URL: ${{ vars.COUNTER_URL || 'https://jlkn7c4zzc.nyahost.in/count' }}
 
       - name: Publish to production branch
         run: |
           format="$(git rev-parse --show-object-format)"
           sha="$(git rev-parse HEAD)"
           cd dist
+          # Do not replace the Pages branch if the custom domain file is missing.
+          test -s CNAME
           git init -q --object-format="$format"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -41,7 +41,7 @@ npm run build   # builds into dist/ and the search index
 npm run dev     # local server on :8090 with live reload
 ```
 
-Pushes to `master` run `.github/workflows/production.yml`, which publishes the contents of `dist/` to the `production` branch.
+Pushes to `master` run `.github/workflows/production.yml`, which publishes the contents of `dist/` to the `production` branch. Keep the GitHub Pages custom domain in `public/CNAME` so Eleventy copies it into every build. Changes made only on `production` are overwritten by the next deploy.
 
 ## Page counter
 
@@ -49,7 +49,7 @@ Pushes to `master` run `.github/workflows/production.yml`, which publishes the c
 
 1. Run `cargo build --release --locked --manifest-path counter/Cargo.toml` and deploy `counter/target/release/page-counter` separately from GitHub Pages. Expose it over HTTPS using your host or a reverse proxy.
 2. Run one instance. It listens on `0.0.0.0:$PORT` (`8080` by default). Set `COUNT_FILE` to a writable path on a persistent volume (e.g. `/data/count.txt`; the parent directory must exist). `SITE_ORIGIN` defaults to `https://adityagupta.dev`. If overriding it, use the exact origin without a trailing slash.
-3. Set the GitHub Actions repository variable `COUNTER_URL` to the full HTTPS endpoint (e.g. `https://counter.example.com/count`) and rebuild the site. With no URL configured, the counter stays hidden and the site makes no request.
+3. The production workflow defaults to `https://jlkn7c4zzc.nyahost.in/count`. To switch endpoints, set the GitHub Actions repository variable `COUNTER_URL` to the new full HTTPS endpoint and rebuild. Local builds without `COUNTER_URL` make no counter requests.
 
 For local testing, run these in separate terminals:
 

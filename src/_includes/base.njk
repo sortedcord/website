@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ pageTitle or (title + " - Aditya Gupta") }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="Aditya Gupta">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="data:,">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ pageTitle or (title + ' - Aditya Gupta') }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ pageTitle or (title + ' - Aditya Gupta') }}">
+  <meta name="twitter:description" content="{{ description }}">
+{% block head %}{% endblock %}
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-pagefind-body>
+  <div class="top-bar" data-pagefind-ignore>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/width/">Width</a></li>
+      </ul>
+    </nav>
+    <div class="search">
+      <input type="search" id="page-search" placeholder="You can search everything ;)" aria-label="Search this site" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <div id="search-results" role="listbox" hidden></div>
+    </div>
+  </div>
+
+{% block header %}{% endblock %}
+  <main>
+{% block content %}{% endblock %}
+  </main>
+
+{% block footer %}
+  <footer data-pagefind-ignore>
+    <p><a href="/">Aditya Gupta</a></p>
+  </footer>
+{% endblock %}
+
+  <script src="/site.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

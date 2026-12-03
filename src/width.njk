@@ -1,0 +1,23 @@
+---
+layout: false
+title: WIDTH
+description: What I did today, hiccuip.
+permalink: /width/index.html
+eleventyComputed:
+  lastmod: "{{ width[0].date }}"
+---
+{% extends "base.njk" %}
+{% block content %}
+    <section>
+      <h1>WIDTH</h1>
+      <p>What I did today, hiccuip.</p>
+{%- for entry in width %}
+      <article class="width-entry" id="{{ entry.date }}">
+        <h2><time datetime="{{ entry.date }}">{{ entry.date | dateLabel }}</time></h2>
+        {{ entry.html | safe }}
+      </article>
+{%- else %}
+      <p>Nothing here yet.</p>
+{%- endfor %}
+    </section>
+{% endblock %}

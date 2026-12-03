@@ -1,5 +1,10 @@
 node_modules/
 dist/
+/counter/target/
+/count.txt
+/count.txt.tmp
+/counter/count.txt
+/counter/count.txt.tmp
 .DS_Store
 *.log
 .env

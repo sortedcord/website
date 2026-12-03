@@ -42,3 +42,20 @@ npm run dev     # local server on :8090 with live reload
 ```
 
 Pushes to `master` run `.github/workflows/production.yml`, which publishes the contents of `dist/` to the `production` branch.
+
+## Page counter
+
+`counter/` is a standalone Rust service. Each page sends one `POST /count`, which increments and returns the same site-wide total (`{"count":42}`). Reloads count; restoring a page from the browser's back/forward cache does not. It measures page loads, not unique visitors, and stores only the total. Loads without JavaScript or a working connection to the counter may be missed.
+
+1. Run `cargo build --release --locked --manifest-path counter/Cargo.toml` and deploy `counter/target/release/page-counter` separately from GitHub Pages. Expose it over HTTPS using your host or a reverse proxy.
+2. Run one instance. It listens on `0.0.0.0:$PORT` (`8080` by default). Set `COUNT_FILE` to a writable path on a persistent volume (e.g. `/data/count.txt`; the parent directory must exist). `SITE_ORIGIN` defaults to `https://adityagupta.dev`. If overriding it, use the exact origin without a trailing slash.
+3. Set the GitHub Actions repository variable `COUNTER_URL` to the full HTTPS endpoint (e.g. `https://counter.example.com/count`) and rebuild the site. With no URL configured, the counter stays hidden and the site makes no request.
+
+For local testing, run these in separate terminals:
+
+```sh
+BIND_ADDR=127.0.0.1 PORT=8091 SITE_ORIGIN=http://localhost:8090 cargo run --locked --manifest-path counter/Cargo.toml
+COUNTER_URL=http://localhost:8091/count npm run dev
+```
+
+Open `http://localhost:8090`. The endpoint checks browser origins, but this is not bot protection: non-browser clients can spoof the `Origin` header.

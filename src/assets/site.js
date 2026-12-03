@@ -1,3 +1,30 @@
+const pageViews = document.getElementById('page-views');
+
+async function countPageView() {
+  try {
+    const response = await fetch(pageViews.dataset.url, {
+      method: 'POST',
+      credentials: 'omit',
+      keepalive: true
+    });
+    if (!response.ok) return;
+    const { count } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 1) return;
+    pageViews.textContent = `${count.toLocaleString()} page ${count === 1 ? 'view' : 'views'}`;
+    pageViews.hidden = false;
+  } catch {
+    // The footer stays hidden if the counter is unavailable. Don't retry a POST.
+  }
+}
+
+if (pageViews) {
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', countPageView, { once: true });
+  } else {
+    countPageView();
+  }
+}
+
 const input = document.getElementById('page-search');
 const panel = document.getElementById('search-results');
 

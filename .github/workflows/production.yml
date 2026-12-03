@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          COUNTER_URL: ${{ vars.COUNTER_URL }}
 
       - name: Publish to production branch
         run: |

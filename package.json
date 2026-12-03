@@ -1,0 +1,14 @@
+{
+  "name": "adityagupta-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Source for adityagupta.dev",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.51.4"
+  }
+}

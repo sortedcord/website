@@ -1,27 +1,50 @@
-const pageViews = document.getElementById('page-views');
+const pageLoad = document.getElementById('page-load');
 
-async function countPageView() {
-  try {
-    const response = await fetch(pageViews.dataset.url, {
-      method: 'POST',
-      credentials: 'omit',
-      keepalive: true
-    });
-    if (!response.ok) return;
-    const { count } = await response.json();
-    if (!Number.isSafeInteger(count) || count < 1) return;
-    pageViews.textContent = `${count.toLocaleString()} page ${count === 1 ? 'view' : 'views'}`;
-    pageViews.hidden = false;
-  } catch {
-    // The footer stays hidden if the counter is unavailable. Don't retry a POST.
+if (pageLoad) {
+  let elapsed;
+  let ordinal;
+
+  function renderPageLoad() {
+    if (elapsed === undefined) return;
+    pageLoad.textContent = ordinal
+      ? ` · ${ordinal} Page load in ${elapsed} ms`
+      : ` · Loaded in ${elapsed} ms`;
+    pageLoad.hidden = false;
   }
-}
 
-if (pageViews) {
-  if (document.prerendering) {
-    document.addEventListener('prerenderingchange', countPageView, { once: true });
-  } else {
-    countPageView();
+  function recordLoadTime() {
+    elapsed = Math.round(performance.now());
+    renderPageLoad();
+  }
+
+  async function countPageView() {
+    try {
+      const response = await fetch(pageLoad.dataset.url, {
+        method: 'POST',
+        credentials: 'omit',
+        keepalive: true
+      });
+      if (!response.ok) return;
+      const { count } = await response.json();
+      if (!Number.isSafeInteger(count) || count < 1) return;
+      const category = new Intl.PluralRules('en', { type: 'ordinal' }).select(count);
+      const suffix = { one: 'st', two: 'nd', few: 'rd', other: 'th' }[category];
+      ordinal = `${count.toLocaleString('en-US')}${suffix}`;
+      renderPageLoad();
+    } catch {
+      // Still show the load time if the counter is unavailable. Don't retry a POST.
+    }
+  }
+
+  if (document.readyState === 'complete') recordLoadTime();
+  else window.addEventListener('load', recordLoadTime, { once: true });
+
+  if (pageLoad.dataset.url) {
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', countPageView, { once: true });
+    } else {
+      countPageView();
+    }
   }
 }
 

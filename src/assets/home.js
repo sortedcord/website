@@ -1,13 +1,3 @@
-const loadTime = document.getElementById('load-time');
-
-function showLoadTime() {
-  const ms = Math.round(performance.now());
-  loadTime.textContent = ` · Loaded in ${ms} ms`;
-}
-
-if (document.readyState === 'complete') showLoadTime();
-else window.addEventListener('load', showLoadTime, { once: true });
-
 const filterBar = document.getElementById('project-filters');
 const projectList = document.getElementById('project-list');
 

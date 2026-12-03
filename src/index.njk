@@ -13,7 +13,7 @@ permalink: /index.html
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:site_name" content="Aditya Gupta">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://media.licdn.com/dms/image/v2/D5603AQF68-rMG-rI2A/profile-displayphoto-scale_400_400/B56Z81uIqVG0Ak-/0/1783312716010?e=1798070400&amp;v=beta&amp;t=LyzuKHaWDV17ayC0sOKddPze4TvaEhgQBu8-5Q8dy-8">
+  <meta property="og:image" content="{{ site.url }}/images/profile-400.jpg">
   <meta property="profile:first_name" content="Aditya">
   <meta property="profile:last_name" content="Gupta">
   <meta property="profile:username" content="sortedcord">
@@ -23,7 +23,7 @@ permalink: /index.html
   <meta name="twitter:creator" content="@sortedcord">
   <meta name="twitter:site" content="@sortedcord">
   <meta name="twitter:creator" content="@sortedcord">
-  <meta name="twitter:image" content="https://media.licdn.com/dms/image/v2/D5603AQF68-rMG-rI2A/profile-displayphoto-scale_400_400/B56Z81uIqVG0Ak-/0/1783312716010?e=1798070400&amp;v=beta&amp;t=LyzuKHaWDV17ayC0sOKddPze4TvaEhgQBu8-5Q8dy-8">
+  <meta name="twitter:image" content="{{ site.url }}/images/profile-400.jpg">
 
   <script type="application/ld+json">
   {
@@ -52,7 +52,7 @@ permalink: /index.html
         "name": "Aditya Gupta",
         "alternateName": "sortedcord",
         "url": "https://adityagupta.dev/",
-        "image": "https://media.licdn.com/dms/image/v2/D5603AQF68-rMG-rI2A/profile-displayphoto-scale_400_400/B56Z81uIqVG0Ak-/0/1783312716010?e=1798070400&v=beta&t=LyzuKHaWDV17ayC0sOKddPze4TvaEhgQBu8-5Q8dy-8",
+        "image": "{{ site.url }}/images/profile-400.jpg",
         "description": "Systems and applied AI engineer working across Linux, infrastructure, developer tools, and agent architectures.",
         "jobTitle": "Development Head",
         "worksFor": {
@@ -102,7 +102,7 @@ permalink: /index.html
 
 {% block header %}
   <header>
-    <img src="https://media.licdn.com/dms/image/v2/D5603AQF68-rMG-rI2A/profile-displayphoto-scale_100_100/B56Z81uIqVG0Ac-/0/1783312716010?e=1798070400&amp;v=beta&amp;t=8sJ3Jkp1-cn2hgL7gpxGviyC1KjVIoaqJBOvDpWGX00" alt="Aditya Gupta" width="64" height="64">
+    <img src="/images/profile-100.jpg" alt="Aditya Gupta" width="64" height="64">
     <div>
       <h1>Aditya Gupta</h1>
       <p>Systems and applied AI. Linux, infrastructure, developer tools, and agent architectures. New Delhi, India.</p>
@@ -125,101 +125,101 @@ permalink: /index.html
       <div id="project-filters" role="group" aria-label="Filter projects by tag" hidden></div>
       <ul id="project-list">
         <li data-featured="true" data-tags="python,rust,opencl,ai,systems">
-          <a href="https://github.com/sortedcord/kokorolake"><strong>KokoroLake</strong></a> (Python, Rust, OpenCL)
+          <a href="https://github.com/sortedcord/kokorolake"><strong>KokoroLake</strong></a> {% badges "Python", "Rust", "OpenCL" %}
           Kokoro-82M text-to-speech on Intel Core Ultra: hand-written XMX kernels on the Arc iGPU and Rust LSTMs.
           79 ms to first audio, 18× real-time, 0.26 J per second of speech, 33× faster than the PyTorch baseline.
         </li>
         <li data-featured="true" data-tags="go,typescript,infrastructure,developer-tools,mcp">
-          <a href="https://github.com/terastal-hq/prot"><strong>Prot</strong></a> (Go, TypeScript)
+          <a href="https://github.com/terastal-hq/prot"><strong>Prot</strong></a> {% badges "Go", "TypeScript" %}
           Local-first control plane for development servers: stable <code>.localhost</code> URLs, process supervision,
           SSH tunnels, and an MCP server for AI agents. CLI, daemon, and Tauri desktop app.
         </li>
         <li data-featured="true" data-tags="typescript,ai,agents">
-          <a href="https://github.com/sortedcord/omnia"><strong>Omnia</strong></a> (TypeScript)
+          <a href="https://github.com/sortedcord/omnia"><strong>Omnia</strong></a> {% badges "TypeScript" %}
           Multi-agent simulation engine. World state, memory, and per-character knowledge live outside the model;
           LLMs propose intents and deterministic engine code validates and applies them.
         </li>
         <li data-featured="true" data-tags="typescript,ai,agents,hackathon">
-          <a href="https://github.com/sortedcord/riptide"><strong>Riptide</strong></a> (TypeScript)
+          <a href="https://github.com/sortedcord/riptide"><strong>Riptide</strong></a> {% badges "TypeScript" %}
           Second place at HackIIITD ’26. An arena that plants CCPA-defined dark patterns into realistic shops and
           rates AI shopping agents on what they actually do in the browser, not what they claim.
         </li>
         <li data-featured="true" data-tags="rust,linux,wayland,systems">
-          <a href="https://github.com/sortedcord/moth"><strong>Moth</strong></a> (Rust)
+          <a href="https://github.com/sortedcord/moth"><strong>Moth</strong></a> {% badges "Rust" %}
           High-performance YouTube client for Wayland with a Vulkan-rendered UI, GPU-decoded video, and zero-copy playback.
         </li>
         <li data-featured="true" data-tags="javascript,ai,browser-extension">
-          <a href="https://github.com/sortedcord/gippity-pruner"><strong>Gippity Pruner</strong></a> (JavaScript)
+          <a href="https://github.com/sortedcord/gippity-pruner"><strong>Gippity Pruner</strong></a> {% badges "JavaScript" %}
           Browser extension that lazy-loads ChatGPT’s UI for long conversations without losing context. 21★ on GitHub.
         </li>
         <li data-featured="true" data-tags="rust,security,infrastructure">
-          <a href="https://github.com/sortedcord/bootstrap-auth-server"><strong>bootstrap-auth-server</strong></a> (Rust)
+          <a href="https://github.com/sortedcord/bootstrap-auth-server"><strong>bootstrap-auth-server</strong></a> {% badges "Rust" %}
           Zero-trust, asymmetric (Ed25519) authentication and age-encrypted secrets provisioning server.
         </li>
         <li data-featured="true" data-tags="rust,typescript,desktop,tauri">
-          <a href="https://github.com/sortedcord/leenim"><strong>Leenim</strong></a> (Rust, TypeScript)
+          <a href="https://github.com/sortedcord/leenim"><strong>Leenim</strong></a> {% badges "Rust", "TypeScript" %}
           Cross-platform GUI editor for 3Blue1Brown’s Manim library, built with Tauri.
         </li>
         <li data-tags="rust,linux,android,systems,privacy" hidden>
-          <a href="https://github.com/sortedcord/continuum"><strong>Continuum</strong></a> (Rust)
+          <a href="https://github.com/sortedcord/continuum"><strong>Continuum</strong></a> {% badges "Rust" %}
           Local-first, zero-cloud continuity between Linux and Android: BLE proximity, peer-to-peer file transfer,
           universal clipboard, and end-to-end encrypted tunnels.
         </li>
         <li data-tags="c,linux,gaming,systems" hidden>
-          <a href="https://github.com/sortedcord/gsplash"><strong>gsplash</strong></a> (C)
+          <a href="https://github.com/sortedcord/gsplash"><strong>gsplash</strong></a> {% badges "C" %}
           Fullscreen SDL2/ffmpeg splash-screen wrapper that launches a game or app and exits with it. 8★ on GitHub.
         </li>
         <li data-tags="python,desktop,qt" hidden>
-          <a href="https://github.com/sortedcord/osu-statqt"><strong>osu-statqt</strong></a> (Python)
+          <a href="https://github.com/sortedcord/osu-statqt"><strong>osu-statqt</strong></a> {% badges "Python" %}
           Lightweight PyQt5 desktop client for osu! stats: recent plays, scores, and beatmap data from the osu! API. 23★ on GitHub.
         </li>
         <li data-tags="c,linux,gaming,systems" hidden>
-          <a href="https://github.com/sortedcord/asphalt7-raven"><strong>Asphalt 7 on Raven</strong></a> (C)
+          <a href="https://github.com/sortedcord/asphalt7-raven"><strong>Asphalt 7 on Raven</strong></a> {% badges "C" %}
           WinRT/XAML patch and setup scripts that let the Windows 8 Store version of Asphalt 7: Heat run natively on Linux through Raven. 6★ on GitHub.
         </li>
         <li data-tags="typescript,ai,web,infrastructure" hidden>
-          <a href="https://github.com/sortedcord/UltraRoute"><strong>UltraRoute</strong></a> (TypeScript)
+          <a href="https://github.com/sortedcord/UltraRoute"><strong>UltraRoute</strong></a> {% badges "TypeScript" %}
           Chat workspace that connects ChatGPT, Claude, and Gemini web sessions through a server-side proxy that keeps credentials off the client.
         </li>
         <li data-tags="typescript,audio,web,self-hosted" hidden>
-          <a href="https://github.com/sortedcord/GreenEar"><strong>GreenEar</strong></a> (TypeScript)
+          <a href="https://github.com/sortedcord/GreenEar"><strong>GreenEar</strong></a> {% badges "TypeScript" %}
           Self-hosted audio comparison and blind ABX testing: transcode lossless sources to MP3, AAC, or Opus with FFmpeg and run randomized trials.
         </li>
         <li data-tags="python,ai,agents,a2a" hidden>
-          <a href="https://github.com/sortedcord/a2a-eda-poc"><strong>a2a-eda-poc</strong></a> (Python)
+          <a href="https://github.com/sortedcord/a2a-eda-poc"><strong>a2a-eda-poc</strong></a> {% badges "Python" %}
           Proof of concept for event-driven agent-to-agent (A2A) systems.
         </li>
         <li data-tags="go,ai,infrastructure,proxy" hidden>
-          <a href="https://github.com/terastal-hq/antigravity-proxy"><strong>Antigravity Proxy</strong></a> (Go)
+          <a href="https://github.com/terastal-hq/antigravity-proxy"><strong>Antigravity Proxy</strong></a> {% badges "Go" %}
           Local Gemini-to-Gemini proxy that exposes an Antigravity account to Gemini-compatible clients without format conversion. 9★ on GitHub.
         </li>
         <li data-tags="typescript,web,byte" hidden>
-          <a href="https://github.com/bytemait/task-submission-portal"><strong>BYTE Task Submission Portal</strong></a> (TypeScript)
+          <a href="https://github.com/bytemait/task-submission-portal"><strong>BYTE Task Submission Portal</strong></a> {% badges "TypeScript" %}
           Guided student submission form and admin review desk for BYTE MAIT recruitment, with per-track editable fields and Docker deployment.
         </li>
         <li data-tags="python,linux,security,hardware" hidden>
-          <a href="https://github.com/Wedgewood-shell/facePAM"><strong>facePAM</strong></a> (Python)
+          <a href="https://github.com/Wedgewood-shell/facePAM"><strong>facePAM</strong></a> {% badges "Python" %}
           Howdy IR face authentication on an Intel NPU, plus automatic GNOME keyring unlock after GDM login.
         </li>
         <li data-tags="rust,linux,wayland,systems" hidden>
-          <a href="https://github.com/Wedgewood-shell/launcher"><strong>Hyprbeam</strong></a> (Rust)
+          <a href="https://github.com/Wedgewood-shell/launcher"><strong>Hyprbeam</strong></a> {% badges "Rust" %}
           Raycast-style launcher backend for Wayland: a daemon with in-memory indexes, nucleo fuzzy matching, frecency, and a plugin protocol.
           About 25 µs p50 round trip.
         </li>
         <li data-tags="hardware,hackintosh,systems,opencore" hidden>
-          <a href="https://github.com/sortedcord/MotoBook60Pro-Hackintosh-EFI"><strong>MotoBook60Pro Hackintosh EFI</strong></a> (OpenCore)
+          <a href="https://github.com/sortedcord/MotoBook60Pro-Hackintosh-EFI"><strong>MotoBook60Pro Hackintosh EFI</strong></a> {% badges "OpenCore" %}
           OpenCore EFI for macOS Sequoia on the Arrow Lake-H Moto Book 60 Pro, including an experimental XeGfx stack for Arc iGPU acceleration.
         </li>
         <li data-tags="rust,android,self-hosted,media" hidden>
-          <a href="https://github.com/sortedcord/mediadir"><strong>MediaDir</strong></a> (Rust)
+          <a href="https://github.com/sortedcord/mediadir"><strong>MediaDir</strong></a> {% badges "Rust" %}
           Rust media server and native Android client with a BLAKE3 content-addressed store, no transcoding, and editable metadata.
         </li>
         <li data-tags="typescript,gaming,web" hidden>
-          <a href="https://github.com/sortedcord/project-serenade"><strong>Project Serenade</strong></a> (TypeScript)
+          <a href="https://github.com/sortedcord/project-serenade"><strong>Project Serenade</strong></a> {% badges "TypeScript" %}
           Browser co-op exploration game rendered with a Canvas grid raycaster; a WebSocket relay keeps room state and shared world seeds in sync.
         </li>
         <li data-tags="typescript,mobile,web,self-hosted" hidden>
-          <a href="https://github.com/sortedcord/clg-kit"><strong>College Kit</strong></a> (TypeScript, Expo)
+          <a href="https://github.com/sortedcord/clg-kit"><strong>College Kit</strong></a> {% badges "TypeScript", "Expo" %}
           Personal college organiser for timetables and attendance: an Expo Router web app with a Node + SQLite API, packaged for Docker.
         </li>
       </ul>

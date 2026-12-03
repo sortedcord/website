@@ -94,9 +94,15 @@ header p {
   text-decoration: underline;
 }
 .tech-badge {
-  height: 1.1em;
-  vertical-align: -0.15em;
-  margin-inline: 0.1em;
+  display: inline-block;
+  height: 20px;
+  line-height: 20px;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.85em;
+}
+.tech-badge img {
+  display: block;
 }
 .post-list {
   list-style: none;

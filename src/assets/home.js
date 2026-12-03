@@ -76,86 +76,32 @@ if (filterBar && projectList) {
   filterBar.hidden = false;
 }
 
-const techShields = {
-  c: { label: 'C', color: 'A8B9CC', logo: 'c' },
-  expo: { label: 'Expo', color: '1C2024', logo: 'expo' },
-  go: { label: 'Go', color: '00ADD8', logo: 'go' },
-  javascript: { label: 'JavaScript', color: 'F7DF1E', logo: 'javascript', logoColor: 'black' },
-  opencore: { label: 'OpenCore', color: '555555' },
-  opencl: { label: 'OpenCL', color: 'CC3333', logo: 'khronosgroup' },
-  python: { label: 'Python', color: '3776AB', logo: 'python' },
-  rust: { label: 'Rust', color: '000000', logo: 'rust' },
-  typescript: { label: 'TypeScript', color: '3178C6', logo: 'typescript' }
-};
-
-function shieldUrl(tech) {
-  const badge = `https://img.shields.io/badge/${encodeURIComponent(tech.label)}-${tech.color}`;
-  const params = new URLSearchParams({ style: 'flat-square' });
-  if (tech.logo) {
-    params.set('logo', tech.logo);
-    params.set('logoColor', tech.logoColor || 'white');
-  }
-  return `${badge}?${params}`;
-}
-
-function loadTechShields() {
-  for (const project of document.querySelectorAll('#project-list > li')) {
-    const link = project.querySelector('a');
-    const text = link && link.nextSibling;
-    if (!text || text.nodeType !== Node.TEXT_NODE) continue;
-
-    const match = text.nodeValue.match(/^\s*\(([^)]+)\)/);
-    if (!match) continue;
-
-    const techs = match[1].split(',').map(name => techShields[name.trim().toLowerCase()]);
-    if (techs.some(tech => !tech)) continue;
-
-    const group = document.createElement('span');
-    group.className = 'tech-list';
-    const open = document.createTextNode('(');
-    const close = document.createTextNode(')');
-    const separators = [open, close];
-    group.append(open);
-
-    const placeholders = techs.map((tech, index) => {
-      const placeholder = document.createElement('span');
-      placeholder.textContent = tech.label;
-      group.append(placeholder);
-      if (index < techs.length - 1) {
-        const comma = document.createTextNode(', ');
-        separators.push(comma);
-        group.append(comma);
+function observeProjectBadges() {
+  if (!('IntersectionObserver' in window)) return; // Keep text on older browsers.
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || target.hidden) continue;
+      observer.unobserve(target);
+      for (const image of target.querySelectorAll('.tech-badge img')) {
+        const slot = image.parentElement;
+        image.onload = () => {
+          image.alt = slot.textContent;
+          slot.firstChild.remove();
+          image.hidden = false;
+        };
+        image.decoding = 'async';
+        image.fetchPriority = 'low';
+        image.src = image.dataset.src;
       }
-      return placeholder;
-    });
-
-    group.append(close);
-    text.nodeValue = text.nodeValue.slice(match[0].length);
-    link.after(document.createTextNode(' '), group);
-
-    let pending = techs.length;
-    let loaded = 0;
-    const settle = () => {
-      pending--;
-      if (pending > 0 || loaded === 0) return;
-      for (const separator of separators) separator.remove();
-    };
-
-    techs.forEach((tech, index) => {
-      const image = new Image();
-      image.alt = tech.label;
-      image.className = 'tech-badge';
-      image.decoding = 'async';
-      image.addEventListener('load', () => {
-        placeholders[index].replaceWith(image);
-        loaded++;
-        settle();
-      }, { once: true });
-      image.addEventListener('error', settle, { once: true });
-      image.src = shieldUrl(tech);
-    });
-  }
+    }
+  }, { rootMargin: '100px 0px' });
+  projectList.querySelectorAll('li').forEach(project => observer.observe(project));
 }
 
-if ('requestIdleCallback' in window) requestIdleCallback(loadTechShields, { timeout: 2000 });
-else setTimeout(loadTechShields, 1);
+function scheduleBadges() {
+  if ('requestIdleCallback' in window) requestIdleCallback(observeProjectBadges, { timeout: 1500 });
+  else setTimeout(observeProjectBadges, 0);
+}
+
+if (document.readyState === 'complete') scheduleBadges();
+else window.addEventListener('load', scheduleBadges, { once: true });

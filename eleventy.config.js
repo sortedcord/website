@@ -47,6 +47,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ public: '/' });
   eleventyConfig.addWatchTarget('src/assets');
 
+  // Native widths of the 20px-high flat-square SVGs in public/badges/.
+  const badgeWidths = new Map(Object.entries({
+    C: 35, Expo: 55, Go: 43, JavaScript: 85, OpenCore: 65,
+    OpenCL: 71, Python: 67, Rust: 53, TypeScript: 87
+  }));
+  eleventyConfig.addShortcode('badges', (...names) => names.map(name => {
+    const width = badgeWidths.get(name);
+    if (!width) throw new Error(`Unknown project badge: ${name}`);
+    return `<span class="tech-badge" style="width:${width}px">${name}<img hidden width="${width}" height="20" alt="" data-src="/badges/${name.toLowerCase()}.svg"></span>`;
+  }).join(' '));
+
   eleventyConfig.addFilter('isoDate', isoDate);
   eleventyConfig.addFilter('dateLabel', value =>
     toDate(value).toLocaleDateString('en-US', {

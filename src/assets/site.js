@@ -1,25 +1,19 @@
 const pageLoad = document.getElementById('page-load');
+const pageCount = document.getElementById('page-count');
 
 if (pageLoad) {
-  let elapsed;
-  let ordinal;
+  const recordLoadTime = () => {
+    pageLoad.textContent = Math.round(performance.now());
+  };
 
-  function renderPageLoad() {
-    if (elapsed === undefined) return;
-    pageLoad.textContent = ordinal
-      ? ` · ${ordinal} Page load in ${elapsed} ms`
-      : ` · Loaded in ${elapsed} ms`;
-    pageLoad.hidden = false;
-  }
+  if (document.readyState === 'complete') recordLoadTime();
+  else window.addEventListener('load', recordLoadTime, { once: true });
+}
 
-  function recordLoadTime() {
-    elapsed = Math.round(performance.now());
-    renderPageLoad();
-  }
-
+if (pageCount) {
   async function countPageView() {
     try {
-      const response = await fetch(pageLoad.dataset.url, {
+      const response = await fetch(pageCount.dataset.url, {
         method: 'POST',
         credentials: 'omit',
         keepalive: true
@@ -29,22 +23,16 @@ if (pageLoad) {
       if (!Number.isSafeInteger(count) || count < 1) return;
       const category = new Intl.PluralRules('en', { type: 'ordinal' }).select(count);
       const suffix = { one: 'st', two: 'nd', few: 'rd', other: 'th' }[category];
-      ordinal = `${count.toLocaleString('en-US')}${suffix}`;
-      renderPageLoad();
+      pageCount.textContent = `${count.toLocaleString('en-US')}${suffix}`;
     } catch {
-      // Still show the load time if the counter is unavailable. Don't retry a POST.
+      // Leave the placeholder if the counter is unavailable. Don't retry a POST.
     }
   }
 
-  if (document.readyState === 'complete') recordLoadTime();
-  else window.addEventListener('load', recordLoadTime, { once: true });
-
-  if (pageLoad.dataset.url) {
-    if (document.prerendering) {
-      document.addEventListener('prerenderingchange', countPageView, { once: true });
-    } else {
-      countPageView();
-    }
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', countPageView, { once: true });
+  } else {
+    countPageView();
   }
 }
 

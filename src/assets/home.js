@@ -103,5 +103,29 @@ function scheduleBadges() {
   else setTimeout(observeProjectBadges, 0);
 }
 
-if (document.readyState === 'complete') scheduleBadges();
-else window.addEventListener('load', scheduleBadges, { once: true });
+function prefetchPages() {
+  const urls = ['/blog/', '/width/'];
+  if (HTMLScriptElement.supports?.('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ urls, eagerness: 'immediate' }] });
+    document.head.append(rules);
+    return;
+  }
+
+  for (const url of urls) {
+    const link = document.createElement('link');
+    if (!link.relList.supports('prefetch')) break;
+    link.rel = 'prefetch';
+    link.href = url;
+    document.head.append(link);
+  }
+}
+
+function afterHomeLoad() {
+  prefetchPages();
+  scheduleBadges();
+}
+
+if (document.readyState === 'complete') afterHomeLoad();
+else window.addEventListener('load', afterHomeLoad, { once: true });

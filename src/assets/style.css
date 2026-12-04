@@ -54,7 +54,7 @@ footer {
   min-inline-size: 2ch;
 }
 #page-count {
-  inline-size: 9ch;
+  min-inline-size: 4.5ch;
 }
 nav ul {
   display: flex;

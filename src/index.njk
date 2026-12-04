@@ -4,7 +4,6 @@ title: Aditya Gupta
 pageTitle: Aditya Gupta - Systems & Applied AI Engineer
 description: Aditya Gupta (sortedcord) - systems and applied AI engineer in New Delhi. Education, experience, projects, and open-source work.
 ogType: profile
-lastmod: 2026-12-03
 permalink: /index.html
 ---
 {% extends "base.njk" %}
@@ -44,7 +43,7 @@ permalink: /index.html
         "name": "Aditya Gupta - Systems & Applied AI Engineer",
         "isPartOf": { "@id": "https://adityagupta.dev/#website" },
         "mainEntity": { "@id": "https://adityagupta.dev/#person" },
-        "dateModified": "2026-12-03"
+        "dateModified": "{{ siteUpdated or (page.date | isoDate) }}"
       },
       {
         "@type": "Person",
@@ -352,6 +351,5 @@ permalink: /index.html
     </section>
   {% endblock %}
 
-{% block footerContent %}Last updated <time datetime="2026-12-03">December 3, 2026</time>{% endblock %}
 
 {% block scripts %}<script src="/home.js"></script>{% endblock %}

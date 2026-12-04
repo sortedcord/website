@@ -40,10 +40,7 @@
   </main>
 
   <footer data-pagefind-ignore>
-    <p>{% block footerContent %}<a href="/">Aditya Gupta</a>{% endblock %} · Made with Love
-      <span class="footer-stat">· Loaded in <span id="page-load">…</span> ms</span>{% if counterUrl %}
-      <span class="footer-stat">· <span id="page-count" data-url="{{ counterUrl | escape }}">…</span> page load</span>{% endif %}.
-    </p>
+    <p>{% if siteUpdated %}Updated <time datetime="{{ siteUpdated }}">{{ siteUpdated | dateLabel('short') }}</time> · {% endif %}<span class="footer-stat">Loaded{% if counterUrl %} <span id="page-count" data-url="{{ counterUrl | escape }}">…</span> time{% endif %} in <span id="page-load">…</span> ms.</span></p>
   </footer>
 
   <script src="/site.js"></script>

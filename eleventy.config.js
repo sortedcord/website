@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import CleanCSS from 'clean-css';
@@ -59,10 +60,21 @@ export default function (eleventyConfig) {
   }).join(' '));
 
   eleventyConfig.addFilter('isoDate', isoDate);
-  eleventyConfig.addFilter('dateLabel', value =>
+  eleventyConfig.addGlobalData('siteUpdated', () => {
+    try {
+      return execFileSync('git', ['log', '-1', '--format=%cs'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore']
+      }).trim();
+    } catch {
+      return '';
+    }
+  });
+
+  eleventyConfig.addFilter('dateLabel', (value, month = 'long') =>
     toDate(value).toLocaleDateString('en-US', {
       year: 'numeric',
-      month: 'long',
+      month,
       day: 'numeric',
       timeZone: 'UTC'
     })
